@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <style>
+        body{
+             background-color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+        .calculator{
+            background-color: #111;
+            border-radius: 16px;
+            padding: 10px;
+            width: 300px;
+            border: 3px solid #333;
+        }
+        .display{
+            background-color: black;
+            color: white;
+            padding: 16px 14px;
+            margin-bottom: 14px;
+            word-break: break-all;
+            display: flex;
+            border: 1px solid #333;
+            text-align: right;
+            border-radius: 16px;
+            align-items: flex-end;
+            flex-direction: column;
+            justify-content: flex-end;
+            min-height: 90px;
+        }
+        .display .expr {
+            font-size: 14px;
+            color: #888;
+            min-height: 18px;
+            margin-bottom: 4px;
+        }
+        .buttons{
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 8px;
+        }
+        button{
+            background-color: #222;
+            color: #f0f0f0;
+            border: 1px solid #444;
+            border-radius: 8px;
+            height: 64px;
+            font-size: 20px;
+            cursor:pointer ;
+            transition: background 0.1s, transform 0.08s;
+        }
+        button:hover { 
+            background-color: #333; 
+        }
+        
+        button:active {
+             background-color: #555; transform: scale(0.95); 
+       }
+         .btn-op {
+            background-color: #1c1c35;
+            color: #88aaff;
+            border-color: #2a2a55;
+        }
+        .btn-op:hover {  
+            background-color: #252550; 
+        }
+        .btn-eq {
+            background-color: #1a3a1a;
+            color: #88ff88;
+            border-color: #2a552a;
+        }
+        .btn-eq:hover { 
+            background-color: #254525; 
+        }
+        .btn-ac {
+            background-color: #3a1a1a;
+            color: #ff8888;
+            border-color: #552a2a;
+        }
+        .btn-ac:hover {
+            background-color: #4a2020; 
+        }
+        .btn-del {
+            background-color: #2a2010;
+            color: #ffcc77;
+            border-color: #443a20;
+        }
+        .btn-del:hover {
+            background-color: #3a2e18; 
+        }
+        .btn-ac:hover { 
+            background-color: #4a2020;
+        }
+        .btn-del {
+            background-color: #2a2010;
+            color: #ffcc77;
+            border-color: #443a20;
+            }
+        .btn-del:hover { 
+            background-color: #3a2e18;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <div class="display">
+            <div class="expr"></div>
+            <div id="result">0</div>
+        </div>   
+        <div class="buttons">
+            <button class="btn-ac" onclick="ac()">AC</button>
+            <button class="btn-op" onclick="input('%')">%</button>
+            <button class="btn-del" onclick="del()">DEL</button>
+            <button class="btn-op" onclick="input('/')">/</button>
+
+            <button onclick="input('7')">7</button>
+            <button onclick="input('8')">8</button>
+            <button onclick="input('9')">9</button>
+            <button class="btn-op" onclick="input('*')">×</button>
+
+            <button onclick="input('4')">4</button>
+            <button onclick="input('5')">5</button>
+            <button onclick="input('6')">6</button>
+            <button class="btn-op" onclick="input('-')">−</button>
+
+            <button onclick="input('1')">1</button>
+            <button onclick="input('2')">2</button>
+            <button onclick="input('3')">3</button>
+            <button class="btn-op" onclick="input('+')">+</button>
+
+            <button onclick="input('00')">00</button>
+            <button onclick="input('0')">0</button>
+            <button onclick="input('.')">.</button>
+            <button class="btn-eq" onclick="calc()">=</button>
+        </div>
+
+    </div>
+
+
+</body>
